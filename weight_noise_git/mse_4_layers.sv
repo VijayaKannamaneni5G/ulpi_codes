@@ -66,13 +66,13 @@ module mse_4_layers
  (* altera_attribute = {" -name SYNCHRONIZER_IDENTIFICATION OFF "} *)  logic signed [DW_H_REAL * 2 :0]H_imag_mul_01[NRX] ;
 
    //output registers   
-  (* altera_attribute = {" -name SYNCHRONIZER_IDENTIFICATION OFF "} *)  logic signed [DW_H + 3 : 0] hh_out_matrix_00_real    ; 
+  (* altera_attribute = {" -name SYNCHRONIZER_IDENTIFICATION OFF "} *)  logic signed [DW_H + 4 : 0] hh_out_matrix_00_real    ; 
   (* altera_attribute = {" -name SYNCHRONIZER_IDENTIFICATION OFF "} *)  logic signed [DW_H -1 : 0] hh_out_matrix_00_imag    ; 
   (* altera_attribute = {" -name SYNCHRONIZER_IDENTIFICATION OFF "} *)  logic signed [DW_H +3 : 0] hh_out_matrix_01_real    ; 
   (* altera_attribute = {" -name SYNCHRONIZER_IDENTIFICATION OFF "} *)  logic signed [DW_H +3 : 0] hh_out_matrix_01_imag    ; 
   (* altera_attribute = {" -name SYNCHRONIZER_IDENTIFICATION OFF "} *)  logic signed [DW_H +3 : 0] hh_out_matrix_10_real    ; 
   (* altera_attribute = {" -name SYNCHRONIZER_IDENTIFICATION OFF "} *)  logic signed [DW_H +3 : 0] hh_out_matrix_10_imag    ; 
-  (* altera_attribute = {" -name SYNCHRONIZER_IDENTIFICATION OFF "} *)  logic signed [DW_H + 3 : 0] hh_out_matrix_11_real    ; 
+  (* altera_attribute = {" -name SYNCHRONIZER_IDENTIFICATION OFF "} *)  logic signed [DW_H + 4 : 0] hh_out_matrix_11_real    ; 
   (* altera_attribute = {" -name SYNCHRONIZER_IDENTIFICATION OFF "} *)  logic signed [DW_H -1 : 0] hh_out_matrix_11_imag    ; 
   logic hh_last_reg[12] ; 
    
@@ -330,20 +330,20 @@ always@(posedge clk) begin
             hh_out_matrix_10_imag   <=  0  ;
     end
     else begin 
-         hh_out_matrix_00_real   <= Real_sum_final_00 + {noise_data_reg[PIPE_DEPTH - 2 ]}  ;
+         hh_out_matrix_00_real   <= {Real_sum_final_00,2'b00} + {noise_data_reg[PIPE_DEPTH - 2 ]}  ;
          hh_out_matrix_00_imag   <= 32'd0               ; 
          hh_out_matrix_01_real   <= Real_sum_final_01    ;
          hh_out_matrix_01_imag   <= imag_sum_final_01    ;  
          hh_out_matrix_10_real   <= Real_sum_final_01    ;
          hh_out_matrix_10_imag   <= -imag_sum_final_01   ; 
-         hh_out_matrix_11_real   <= Real_sum_final_11  + {noise_data_reg[PIPE_DEPTH - 2 ]}   ;
+         hh_out_matrix_11_real   <= {Real_sum_final_11,2'b00}  + {noise_data_reg[PIPE_DEPTH - 2 ]}  ;
          hh_out_matrix_11_imag   <= 32'd0               ;  
     
     end 
 end 
 
-assign   hh_data = (num_layers == 2 )? {hh_out_matrix_11_imag,hh_out_matrix_11_real[34:3],-hh_out_matrix_10_imag[34:3],hh_out_matrix_10_real[34:3] ,
-                        -hh_out_matrix_01_imag[34:3],hh_out_matrix_01_real[34:3],hh_out_matrix_00_imag,hh_out_matrix_00_real[34:3]} :{224'd0,{hh_out_matrix_00_real[34:3]}} ; 
+assign   hh_data = (num_layers == 2 )? {hh_out_matrix_11_imag,hh_out_matrix_11_real[36:5],-hh_out_matrix_10_imag[34:3],hh_out_matrix_10_real[34:3] ,
+                        -hh_out_matrix_01_imag[34:3],hh_out_matrix_01_real[34:3],hh_out_matrix_00_imag,hh_out_matrix_00_real[36:5]} :{224'd0,{hh_out_matrix_00_real[36:5]}} ; 
    
 
 

@@ -220,7 +220,7 @@ always_ff@(posedge clk)begin
     end 
 end 
 // assigning the output 
-assign mul_data_i   = out_real[38:12] ; 
+assign mul_data_i   = out_real[38:12] ; //11.16
 assign mul_valid_i  = valid_pipe[5] ; 
 assign mul_last_i   = last_pipe[5]  ; 
 

@@ -1,5 +1,5 @@
 `timescale  1ns/1ps
-module Noise_variance_16_streams_tb (); 
+module noise_variance_16_streams_tb #(parameter case_id = 2);
   parameter DW_DMRS = 2 ;
   parameter DW_REAL = 16 ;
   parameter DW_IN = DW_REAL * 2 ;
@@ -130,31 +130,48 @@ module Noise_variance_16_streams_tb ();
         end
     endtask
     
-
-     task automatic y_write;
+ task automatic y_write;
         input int throttle;
         begin
             int wait_n;  // for throttling
             logic [15:0] [DATA_WIDTH - 1:0] data;
             logic last ; 
+            string f1,f2,f3,f4,f5,f6,f7,f8,f9,f10,f11,f12,f13,f14,f15,f16;
             int fp_1,fp_2,fp_3,fp_4,fp_5,fp_6,fp_7,fp_8,fp_9,fp_10,fp_11,fp_12,fp_13,fp_14,fp_15,fp_16;
-            fp_1  = $fopen("/home/vijaya/Downloads/weight_noise/new_tests/IMC_images_20dB/Stream1symb3evendata.txt", "r");
-            fp_2  = $fopen("/home/vijaya/Downloads/weight_noise/new_tests/IMC_images_20dB/Stream2symb3evendata.txt", "r");
-            fp_3  = $fopen("/home/vijaya/Downloads/weight_noise/new_tests/IMC_images_20dB/Stream3symb3evendata.txt", "r");
-            fp_4  = $fopen("/home/vijaya/Downloads/weight_noise/new_tests/IMC_images_20dB/Stream4symb3evendata.txt", "r");
-            fp_5  = $fopen("/home/vijaya/Downloads/weight_noise/new_tests/IMC_images_20dB/Stream5symb3evendata.txt", "r");
-            fp_6  = $fopen("/home/vijaya/Downloads/weight_noise/new_tests/IMC_images_20dB/Stream6symb3evendata.txt", "r");
-            fp_7  = $fopen("/home/vijaya/Downloads/weight_noise/new_tests/IMC_images_20dB/Stream7symb3evendata.txt", "r");
-            fp_8  = $fopen("/home/vijaya/Downloads/weight_noise/new_tests/IMC_images_20dB/Stream8symb3evendata.txt", "r");
-            fp_9  = $fopen("/home/vijaya/Downloads/weight_noise/new_tests/IMC_images_20dB/Stream1symb3odddata.txt", "r");
-            fp_10 = $fopen("/home/vijaya/Downloads/weight_noise/new_tests/IMC_images_20dB/Stream2symb3odddata.txt", "r");
-            fp_11 = $fopen("/home/vijaya/Downloads/weight_noise/new_tests/IMC_images_20dB/Stream3symb3odddata.txt", "r");
-            fp_12 = $fopen("/home/vijaya/Downloads/weight_noise/new_tests/IMC_images_20dB/Stream4symb3odddata.txt", "r");
-            fp_13 = $fopen("/home/vijaya/Downloads/weight_noise/new_tests/IMC_images_20dB/Stream5symb3odddata.txt", "r");
-            fp_14 = $fopen("/home/vijaya/Downloads/weight_noise/new_tests/IMC_images_20dB/Stream6symb3odddata.txt", "r");
-            fp_15 = $fopen("/home/vijaya/Downloads/weight_noise/new_tests/IMC_images_20dB/Stream7symb3odddata.txt", "r");
-            fp_16 = $fopen("/home/vijaya/Downloads/weight_noise/new_tests/IMC_images_20dB/Stream8symb3odddata.txt", "r");
-
+           // /home/vijaya/Downloads/weight_noise/layer_2_testcase/Testcase_14/Stream1symb3evendata.txt
+            f1  = $sformatf("../layer_2_testcase/Testcase_%0d/Stream1symb3evendata.txt",case_id);
+            f2  = $sformatf("../layer_2_testcase/Testcase_%0d/Stream2symb3evendata.txt",case_id);
+            f3  = $sformatf("../layer_2_testcase/Testcase_%0d/Stream3symb3evendata.txt",case_id);
+            f4  = $sformatf("../layer_2_testcase/Testcase_%0d/Stream4symb3evendata.txt",case_id);
+            f5  = $sformatf("../layer_2_testcase/Testcase_%0d/Stream5symb3evendata.txt",case_id);
+            f6  = $sformatf("../layer_2_testcase/Testcase_%0d/Stream6symb3evendata.txt",case_id);
+            f7  = $sformatf("../layer_2_testcase/Testcase_%0d/Stream7symb3evendata.txt",case_id);
+            f8  = $sformatf("../layer_2_testcase/Testcase_%0d/Stream8symb3evendata.txt",case_id);
+            f9  = $sformatf("../layer_2_testcase/Testcase_%0d/Stream1symb3odddata.txt", case_id);
+            f10 = $sformatf("../layer_2_testcase/Testcase_%0d/Stream2symb3odddata.txt", case_id);
+            f11 = $sformatf("../layer_2_testcase/Testcase_%0d/Stream3symb3odddata.txt", case_id);
+            f12 = $sformatf("../layer_2_testcase/Testcase_%0d/Stream4symb3odddata.txt", case_id);
+            f13 = $sformatf("../layer_2_testcase/Testcase_%0d/Stream5symb3odddata.txt", case_id);
+            f14 = $sformatf("../layer_2_testcase/Testcase_%0d/Stream6symb3odddata.txt", case_id);
+            f15 = $sformatf("../layer_2_testcase/Testcase_%0d/Stream7symb3odddata.txt", case_id);
+            f16 = $sformatf("../layer_2_testcase/Testcase_%0d/Stream8symb3odddata.txt", case_id);
+                  
+         fp_1  = $fopen(f1, "r");
+         fp_2  = $fopen(f2, "r");
+         fp_3  = $fopen(f3, "r");
+         fp_4  = $fopen(f4, "r");
+         fp_5  = $fopen(f5, "r");
+         fp_6  = $fopen(f6, "r");
+         fp_7  = $fopen(f7, "r");
+         fp_8  = $fopen(f8, "r");
+         fp_9  = $fopen(f9, "r");
+         fp_10 = $fopen(f10, "r");
+         fp_11 = $fopen(f11, "r");
+         fp_12 = $fopen(f12, "r");
+         fp_13 = $fopen(f13, "r");
+         fp_14 = $fopen(f14, "r");
+         fp_15 = $fopen(f15, "r");
+         fp_16 = $fopen(f16, "r");
             if (fp_1 == 0) begin
                 $fatal(1, "ERROR: could not open config file");
             end 
@@ -190,24 +207,42 @@ module Noise_variance_16_streams_tb ();
             int wait_n;  // for throttling
             logic [15:0][DW_IN - 1:0] data;
             logic last ; 
+            string f1,f2,f3,f4,f5,f6,f7,f8,f9,f10,f11,f12,f13,f14,f15,f16;
             int fp_1,fp_2,fp_3,fp_4,fp_5,fp_6,fp_7,fp_8,fp_9,fp_10,fp_11,fp_12,fp_13,fp_14,fp_15,fp_16;
-            fp_1  = $fopen("/home/vijaya/Downloads/weight_noise/new_tests/IMC_images_20dB/combinedchanStr1cdm1symb1.txt", "r");
-            fp_2  = $fopen("/home/vijaya/Downloads/weight_noise/new_tests/IMC_images_20dB/combinedchanStr2cdm1symb1.txt", "r");
-            fp_3  = $fopen("/home/vijaya/Downloads/weight_noise/new_tests/IMC_images_20dB/combinedchanStr3cdm1symb1.txt", "r");
-            fp_4  = $fopen("/home/vijaya/Downloads/weight_noise/new_tests/IMC_images_20dB/combinedchanStr4cdm1symb1.txt", "r");
-            fp_5  = $fopen("/home/vijaya/Downloads/weight_noise/new_tests/IMC_images_20dB/combinedchanStr5cdm1symb1.txt", "r");
-            fp_6  = $fopen("/home/vijaya/Downloads/weight_noise/new_tests/IMC_images_20dB/combinedchanStr6cdm1symb1.txt", "r");
-            fp_7  = $fopen("/home/vijaya/Downloads/weight_noise/new_tests/IMC_images_20dB/combinedchanStr7cdm1symb1.txt", "r");
-            fp_8  = $fopen("/home/vijaya/Downloads/weight_noise/new_tests/IMC_images_20dB/combinedchanStr8cdm1symb1.txt", "r");
-            fp_9  = $fopen("/home/vijaya/Downloads/weight_noise/new_tests/IMC_images_20dB/combinedchanStr1cdm2symb1.txt", "r");
-            fp_10 = $fopen("/home/vijaya/Downloads/weight_noise/new_tests/IMC_images_20dB/combinedchanStr2cdm2symb1.txt", "r");
-            fp_11 = $fopen("/home/vijaya/Downloads/weight_noise/new_tests/IMC_images_20dB/combinedchanStr3cdm2symb1.txt", "r");
-            fp_12 = $fopen("/home/vijaya/Downloads/weight_noise/new_tests/IMC_images_20dB/combinedchanStr4cdm2symb1.txt", "r");
-            fp_13 = $fopen("/home/vijaya/Downloads/weight_noise/new_tests/IMC_images_20dB/combinedchanStr5cdm2symb1.txt", "r");
-            fp_14 = $fopen("/home/vijaya/Downloads/weight_noise/new_tests/IMC_images_20dB/combinedchanStr6cdm2symb1.txt", "r");
-            fp_15 = $fopen("/home/vijaya/Downloads/weight_noise/new_tests/IMC_images_20dB/combinedchanStr7cdm2symb1.txt", "r");
-            fp_16 = $fopen("/home/vijaya/Downloads/weight_noise/new_tests/IMC_images_20dB/combinedchanStr8cdm2symb1.txt", "r");
+            f1  = $sformatf("../layer_2_testcase/Testcase_%0d/combinedchanStr1cdm1symb1.txt", case_id);
+            f2  = $sformatf("../layer_2_testcase/Testcase_%0d/combinedchanStr2cdm1symb1.txt", case_id);
+            f3  = $sformatf("../layer_2_testcase/Testcase_%0d/combinedchanStr3cdm1symb1.txt", case_id);
+            f4  = $sformatf("../layer_2_testcase/Testcase_%0d/combinedchanStr4cdm1symb1.txt", case_id);
+            f5  = $sformatf("../layer_2_testcase/Testcase_%0d/combinedchanStr5cdm1symb1.txt", case_id);
+            f6  = $sformatf("../layer_2_testcase/Testcase_%0d/combinedchanStr6cdm1symb1.txt", case_id);
+            f7  = $sformatf("../layer_2_testcase/Testcase_%0d/combinedchanStr7cdm1symb1.txt", case_id);
+            f8  = $sformatf("../layer_2_testcase/Testcase_%0d/combinedchanStr8cdm1symb1.txt", case_id);
+            f9  = $sformatf("../layer_2_testcase/Testcase_%0d/combinedchanStr1cdm2symb1.txt", case_id);
+            f10 = $sformatf("../layer_2_testcase/Testcase_%0d/combinedchanStr2cdm2symb1.txt", case_id);
+            f11 = $sformatf("../layer_2_testcase/Testcase_%0d/combinedchanStr3cdm2symb1.txt", case_id);
+            f12 = $sformatf("../layer_2_testcase/Testcase_%0d/combinedchanStr4cdm2symb1.txt", case_id);
+            f13 = $sformatf("../layer_2_testcase/Testcase_%0d/combinedchanStr5cdm2symb1.txt", case_id);
+            f14 = $sformatf("../layer_2_testcase/Testcase_%0d/combinedchanStr6cdm2symb1.txt", case_id);
+            f15 = $sformatf("../layer_2_testcase/Testcase_%0d/combinedchanStr7cdm2symb1.txt", case_id);
+            f16 = $sformatf("../layer_2_testcase/Testcase_%0d/combinedchanStr8cdm2symb1.txt", case_id);
 
+        
+         fp_1  = $fopen(f1, "r");
+         fp_2  = $fopen(f2, "r");
+         fp_3  = $fopen(f3, "r");
+         fp_4  = $fopen(f4, "r");
+         fp_5  = $fopen(f5, "r");
+         fp_6  = $fopen(f6, "r");
+         fp_7  = $fopen(f7, "r");
+         fp_8  = $fopen(f8, "r");
+         fp_9  = $fopen(f9, "r");
+         fp_10 = $fopen(f10, "r");
+         fp_11 = $fopen(f11, "r");
+         fp_12 = $fopen(f12, "r");
+         fp_13 = $fopen(f13, "r");
+         fp_14 = $fopen(f14, "r");
+         fp_15 = $fopen(f15, "r");
+         fp_16 = $fopen(f16, "r");
             if (fp_1 == 0) begin
                 $fatal(1, "ERROR: could not open config file");
             end 
@@ -242,16 +277,20 @@ module Noise_variance_16_streams_tb ();
         end
     endtask
 
-       task automatic phasor_write;
+
+  task automatic phasor_write;
         input int throttle;
         begin
             int wait_n;  // for throttling
-            logic [DW_IN - 1:0] data[1:0];
+            logic [DW_IN - 1:0] data[2];
             logic last_1 = 0; 
             int fp_1,fp_2 ; 
+            string f1,f2 ; 
             string line;   
-            fp_1 = $fopen("/home/vijaya/Downloads/weight_noise/new_tests/IMC_images_20dB/TOCvector_symb1_even.txt", "r");
-            fp_2 = $fopen("/home/vijaya/Downloads/weight_noise/new_tests/IMC_images_20dB/TOCvector_symb1_odd.txt", "r") ;
+            f1 = $sformatf("../layer_2_testcase/Testcase_%0d/TOCvector_symb1_even.txt",case_id);
+            f2 =  $sformatf("../layer_2_testcase/Testcase_%0d/TOCvector_symb1_odd.txt",case_id);
+            fp_1 = $fopen(f1,"r") ; 
+            fp_2 = $fopen(f2,"r") ; 
             if (fp_1 == 0) begin
                 $fatal(1, "ERROR: could not open config file");
             end 
@@ -262,11 +301,11 @@ module Noise_variance_16_streams_tb ();
             // end
             wait (reset_n);
             @(posedge clk);
-            while (($fscanf(fp_1, "%h,%d", data[0],last_1) == 2) &&  ($fscanf(fp_2, "%h", data[1]) == 1)) begin  
+             while (($fscanf(fp_1, "%h,%d", data[0],last_1) == 2)&&($fscanf(fp_2, "%h", data[1]) == 1)) begin 
              // $display("the last is %d",last) ; 
                 phasor_tvalid <= 16'hffff;
-                phasor_tdata[7:0]  <= {8{data[0]}} ; 
-                phasor_tdata[15:8]  <= {8{data[1]}} ; 
+                phasor_tdata[7:0]  <= {8{data[0]}} ;
+                 phasor_tdata[15:8]  <= {8{data[1]}} ;
                 phasor_tlast <= {16{last_1}} ; 
                 @(posedge clk);
                 while (!phasor_tready) @(posedge clk);
@@ -280,16 +319,17 @@ module Noise_variance_16_streams_tb ();
         end
     endtask
 
-
-             task automatic dmrs_write;
+     task automatic dmrs_write;
         input int throttle;
         begin
             int wait_n;  // for throttling
             logic [DW_DMRS - 1:0] dmrs_data_i;
             logic last;
             int fp;
+            string f1 ; 
             string line;
-            fp = $fopen("/home/vijaya/Downloads/weight_noise/new_tests/IMC_images_20dB/DMRSseq_1_pos3.txt", "r");
+            f1  = $sformatf("../layer_2_testcase/Testcase_%0d/DMRSseq_1_pos3.txt", case_id);
+            fp = $fopen(f1, "r");
             if (fp == 0) begin
                 $fatal(1, "ERROR: could not open config file");
             end else begin
@@ -376,9 +416,9 @@ begin
     logic signed  [31:0] data ;  
     int fp ;
     int count ; 
-    string line ; 
-
-   fp = $fopen("/home/vijaya/Downloads/weight_noise/new_tests/IMC_images_20dB/noiseVar_symb1.txt", "r");
+    string line,f1 ; 
+   f1  = $sformatf("../layer_2_testcase/Testcase_%0d/noiseVar_symb1.txt", case_id);
+   fp = $fopen(f1,"r") ;
    if (fp == 0) begin
       $fatal(1, "ERROR: could not open config file");
    end 

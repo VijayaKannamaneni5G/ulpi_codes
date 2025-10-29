@@ -94,7 +94,7 @@ skidbuffer #(
   (* altera_attribute = {" -name SYNCHRONIZER_IDENTIFICATION OFF "} *)logic last_1,last_2,last_3,last_4,last_5 ; 
   (* altera_attribute = {" -name SYNCHRONIZER_IDENTIFICATION OFF "} *)logic [15:0]avg_factor,avg_factor_1,avg_factor_2,avg_factor_3; 
  (* altera_attribute = {" -name SYNCHRONIZER_IDENTIFICATION OFF "} *) logic [OUT_WIDTH -1 :0 ] noise_reg ; 
- (* altera_attribute = {" -name SYNCHRONIZER_IDENTIFICATION OFF "} *) logic [39:0]noise_reg_1,noise_reg_2,noise_reg_3,noise_reg_4 ; 
+ (* altera_attribute = {" -name SYNCHRONIZER_IDENTIFICATION OFF "} *) logic [45:0]noise_reg_1,noise_reg_2,noise_reg_3,noise_reg_4 ; 
 always_ff@(posedge clk) begin 
     if(!reset_n) begin 
         avg_factor <= 0; 
@@ -225,7 +225,7 @@ end
 //     end
 // end 
 
-assign noise_data_i = noise_reg_4[36:16] ; 
+assign noise_data_i = noise_reg_4[43:16] ; 
 assign noise_valid_i = valid_5 ; 
 assign noise_last_i = last_5 ; 
 assign m_ready_i = !noise_valid_i || noise_ready_i ; 
